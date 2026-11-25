@@ -1,75 +1,45 @@
-const btnEl= document.querySelector("#formatToggle")
-const secondsEl= document.querySelector("#seconds")
-const minutesEl= document.querySelector("#minutes")
-const hoursEl= document.querySelector("#hours")
-const dateDisplay= document.querySelector("#date")
-const amPmEl= document.querySelector("#ampm")
-
-let amPm;
-const months=["January","February","March","April","May","June","July","August","September","October","November","December"]
-
-const days=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"]
-
-let year,date,month,day,seconds,minutes,hours;
-
-function getTime(){
-  const now= new Date()
-  
+const btnEl = document.querySelector("#formatToggle");
+const dateEl = document.querySelector("#date");
+const amPmEl = document.querySelector("#ampm");
+const hoursEl = document.querySelector("#hours");
+const minutesEl = document.querySelector("#minutes");
+const secondsEl = document.querySelector("#seconds");
 
 
-   year= now.getFullYear()
-   date= now.getDate()
-   month= months[now.getMonth()]
-   day= days[now.getDay()]
 
+let ampm=''
 
-   seconds =String(now.getSeconds()).padStart(2,"0")
-   minutes =String(now.getMinutes()).padStart(2,"0")
-   hours =String(now.getHours()).padStart(2,"0")
+setInterval(() => {
+  const now = new Date();
    
+  const minutes = now.getMinutes();
+  const seconds = now.getSeconds();
+  now.setHours(12)
+  const hours = now.getHours();
 
-   if (hours>=12){
-    amPm="PM"
-    amPmEl.textContent=amPm
-   }else{
-    amPm="AM"
-    amPmEl.textContent=amPm
-   }
-   hours=hours%12||12
-}
-
-function render(){
- dateDisplay.textContent=`${month}, ${day} ${date}, ${year}`
   
- secondsEl.textContent= seconds
- minutesEl.textContent= minutes
- hoursEl.textContent= hours
+  if (hours>=12){
+    ampm="PM"
+  }else{
+    ampm="AM"
+  }
 
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-setInterval(()=>{
   
- 
-getTime()
- 
 
-render()
+  
 
 
+  minutesEl.textContent = minutes;
+  secondsEl.textContent = seconds;
+  hoursEl.textContent = hours;
+  amPmEl.textContent= ampm
+}, 1000);
 
-},1000)
-getTime()
-render()
+
+
+let is24Hr= false;
+btnEl.addEventListener("click",()=>{
+  is24Hr=!is24Hr
+ btnEl.textContent= is24Hr?"Switch to 12H":"Switch to 24H"
+})
+
